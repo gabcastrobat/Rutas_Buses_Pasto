@@ -48,7 +48,7 @@ canvas:focus-visible{outline-offset:-3px}
 #app:not([data-vista=mapa]):not([data-vista=senalar]) .mando button:not(#m-gps){display:none}
 .credito{position:absolute;left:8px;bottom:5px;font-size:10.500px;color:var(--tenue);pointer-events:none}
 #mira{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:5px solid var(--calor);border-radius:50%;box-shadow:0 0 0 3px var(--hierro);pointer-events:none}
-#aviso{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);max-width:calc(100% - 32px);background:var(--calor);color:var(--hierro);font-weight:600;padding:11px 16px;border-radius:var(--r);opacity:0;pointer-events:none;transition:.2s}
+#aviso{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);width:max-content;max-width:calc(100% - 32px);background:var(--calor);color:var(--hierro);font-weight:600;padding:11px 16px;border-radius:var(--r);opacity:0;pointer-events:none;transition:.2s}
 #aviso.si{opacity:1;transform:translate(-50%,0)}
 
 /* ---------- viajar ---------- */
@@ -96,6 +96,10 @@ canvas:focus-visible{outline-offset:-3px}
 .filtros{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none}
 .filtros button{min-height:40px;padding:0 14px;border-radius:7px;background:var(--hierro-3);font-weight:600;font-size:14.500px;white-space:nowrap}
 .filtros button[aria-pressed=true]{background:var(--crema);color:var(--hierro)}
+
+/* con el teclado abierto, el espacio es para los resultados */
+.teclado #nav,.teclado .accesos,.teclado .filtros,.teclado .buscador .volver{display:none}
+.teclado .buscador{padding-top:10px}.teclado .buscador h1{font-size:18px}.teclado .buscador input{margin-top:8px}
 
 /* ---------- ruta ---------- */
 .placa.E{background:var(--oxido)}.placa.C{background:var(--aqua)}
@@ -834,8 +838,21 @@ var Mapa = function (canvas) {
     mapa.mostrar([], []);
   };
 
+  /* ---------- teclado del celular ---------- */
+  let alto = innerHeight, ancho = innerWidth;
+  function teclado() {
+    if (innerWidth !== ancho) { ancho = innerWidth; alto = innerHeight; } // giró la pantalla
+    alto = Math.max(alto, innerHeight);
+    // al tocar un resultado el campo pierde el foco antes del clic: si la pantalla se reacomodara ahí, el toque se perdería.
+    // Por eso el modo se quita solo cuando la ventana recupera su alto.
+    const q = document.activeElement, abierto = innerHeight < alto * .78;
+    if (!abierto) app.classList.remove('teclado'); else if (q && q.id === 'q') app.classList.add('teclado');
+  }
+  addEventListener('resize', teclado); document.addEventListener('focusin', teclado);
+
   /* ---------- navegación ---------- */
   function mostrar() {
+    app.classList.remove('teclado');
     const [v, ...resto] = location.hash.slice(1).split('/'), arg = resto.join('/'), vista = V[v] ? v : 'viajar', cambio = S.vista !== vista || S.arg !== arg;
     S.vista = vista; S.arg = arg; app.dataset.vista = vista; $('#mira').hidden = vista !== 'senalar';
     const act = { viaje: 'viajar', elegir: 'viajar', senalar: 'viajar', ruta: 'rutas', parada: 'mapa' }[vista] || vista;

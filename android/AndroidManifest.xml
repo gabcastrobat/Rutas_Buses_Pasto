@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Sin permiso de INTERNET: Android impide que la app use la red. -->
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="co.rutaspasto" android:versionCode="2" android:versionName="1.1">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="co.rutaspasto" android:versionCode="4" android:versionName="1.2">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36"/>
   <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
   <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>

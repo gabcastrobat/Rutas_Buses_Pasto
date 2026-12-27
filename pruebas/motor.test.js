@@ -73,3 +73,14 @@ test('direcciones: lo que no es dirección sigue buscándose como antes', () => 
 test('direcciones: todo cruce que da nombre a un paradero se encuentra a menos de 300 m', () => {
   let n = 0; D.paradas.forEach(p => { const m = p[1].match(/^(Calle|Carrera) \d+[A-Z]?( Sur| Este)? (Calle|Carrera) \d+[A-Z]?( Sur| Este)?$/); if (!m) return; n++; const L = dir(p[1]); assert.ok(L.some(x => M.metros(x.la, x.lo, p[2], p[3]) < 300), p[1]); }); assert.ok(n > 40);
 });
+
+/* ---------- teclado del celular ---------- */
+test('teclado: perder el foco no reacomoda la pantalla hasta que el teclado se cierra', () => {
+  const src = require('node:fs').readFileSync(require('node:path').join(__dirname, '../app/app.js'), 'utf8');
+  const fn = src.match(/let alto = innerHeight, ancho = innerWidth;\s*function teclado\(\) \{[\s\S]*?\n  \}/)[0];
+  const w = { h: 800, foco: { id: 'q' } }, clases = new Set();
+  const app = { classList: { add: c => clases.add(c), remove: c => clases.delete(c), toggle: (c, v) => v ? clases.add(c) : clases.delete(c) } };
+  const f = new Function('w', 'app', 'document', `with (w) { ${fn}; return teclado; }`)({ get innerHeight() { return w.h; }, innerWidth: 360 }, app, { get activeElement() { return w.foco; } });
+  f(); assert.ok(!clases.has('teclado')); w.h = 500; f(); assert.ok(clases.has('teclado'), 'se activa al abrir');
+  w.foco = { id: '' }; f(); assert.ok(clases.has('teclado'), 'sigue al tocar un resultado'); w.h = 800; f(); assert.ok(!clases.has('teclado'), 'se quita al cerrar');
+});

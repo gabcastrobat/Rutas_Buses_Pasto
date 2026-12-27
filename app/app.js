@@ -207,8 +207,21 @@
     mapa.mostrar([], []);
   };
 
+  /* ---------- teclado del celular ---------- */
+  let alto = innerHeight, ancho = innerWidth;
+  function teclado() {
+    if (innerWidth !== ancho) { ancho = innerWidth; alto = innerHeight; } // giró la pantalla
+    alto = Math.max(alto, innerHeight);
+    // al tocar un resultado el campo pierde el foco antes del clic: si la pantalla se reacomodara ahí, el toque se perdería.
+    // Por eso el modo se quita solo cuando la ventana recupera su alto.
+    const q = document.activeElement, abierto = innerHeight < alto * .78;
+    if (!abierto) app.classList.remove('teclado'); else if (q && q.id === 'q') app.classList.add('teclado');
+  }
+  addEventListener('resize', teclado); document.addEventListener('focusin', teclado);
+
   /* ---------- navegación ---------- */
   function mostrar() {
+    app.classList.remove('teclado');
     const [v, ...resto] = location.hash.slice(1).split('/'), arg = resto.join('/'), vista = V[v] ? v : 'viajar', cambio = S.vista !== vista || S.arg !== arg;
     S.vista = vista; S.arg = arg; app.dataset.vista = vista; $('#mira').hidden = vista !== 'senalar';
     const act = { viaje: 'viajar', elegir: 'viajar', senalar: 'viajar', ruta: 'rutas', parada: 'mapa' }[vista] || vista;
