@@ -1,0 +1,8 @@
+# claves de firma: nunca se publican
+*.jks
+*.keystore
+# temporales y configuración local
+android/build/
+*.idsig
+__pycache__/
+.claude/

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rutas Pasto</title>
+<meta name="description" content="Rutas, paraderos y horarios de los buses de Pasto, sin conexión.">
+<meta name="theme-color" content="#222A2A">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: 'unsafe-inline'; connect-src 'self'">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="iconos/icono-192.png">
+<link rel="apple-touch-icon" href="iconos/icono-192.png">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div id="app" data-vista="viajar">
+  <section id="lienzo" aria-label="Mapa de Pasto">
+    <canvas id="mapa" tabindex="0" aria-label="Mapa de rutas y paraderos. Usa las flechas para moverte y las teclas más y menos para acercar o alejar."></canvas>
+    <div class="mando">
+      <button id="m-gps" aria-label="Centrar en mi ubicación"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+      <button id="m-mas" aria-label="Acercar"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button id="m-menos" aria-label="Alejar"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    </div>
+    <div id="mira" hidden aria-hidden="true"></div>
+    <small class="credito">© colaboradores de OpenStreetMap</small>
+  </section>
+  <main id="panel" tabindex="-1"></main>
+  <nav id="nav" aria-label="Principal">
+    <a href="#viajar"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="6" r="3"/><path d="M9 18h5a4 4 0 0 0 0-8h-4a3 3 0 0 1 0-6h5"/></svg>Viajar</a>
+    <a href="#rutas"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="15" rx="2"/><path d="M4 11h16M8 18v3M16 18v3M8 14.5h.01M16 14.5h.01"/></svg>Rutas</a>
+    <a href="#mapa"><svg viewBox="0 0 24 24"><path d="M9 4 3 6.5v14L9 18l6 2.500 6-2.500V4l-6 2.500zM9 4v14M15 6.500v14"/></svg>Mapa</a>
+    <a href="#info"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.500M12 7.500h.01"/></svg>Información</a>
+  </nav>
+</div>
+<div id="aviso" role="status" aria-live="polite"></div>
+<noscript>Esta app necesita JavaScript para funcionar.</noscript>
+<script src="datos.js"></script>
+<script src="motor.js"></script>
+<script src="mapa.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
